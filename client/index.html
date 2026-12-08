@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Internship Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Secure Internship Platform</h1>
+        <p>Find and apply for internship opportunities</p>
+    </header>
+
+    <main>
+        <section class="internships">
+            <h2>Available Internships</h2>
+
+            <div id="loading" role="status" hidden>
+                Loading internships...
+            </div>
+
+            <div id="errorMessage" role="alert" hidden>
+                Unable to load internships.
+                <button id="retryButton" type="button">Retry</button>
+            </div>
+
+            <div id="internshipContainer"></div>
+        </section>
+
+        <section class="application">
+            <h2>Apply for an Internship</h2>
+
+            <form id="applicationForm">
+                <label for="applicationInternship">Select Internship</label>
+<select id="applicationInternship" name="internshipId" required>
+    <option value="">Choose an internship</option>
+</select>
+
+                <label for="applicantName">Full Name</label>
+                <input type="text" id="applicantName"
+                       name="applicantName" required maxlength="80">
+
+                <label for="applicantEmail">Email</label>
+                <input type="email" id="applicantEmail"
+                       name="applicantEmail" required maxlength="120">
+
+                <label for="coverLetter">Cover Letter</label>
+                <textarea id="coverLetter" name="coverLetter"
+                          required minlength="20" maxlength="1000"></textarea>
+
+                <button type="submit" id="submitButton">
+                    Submit Application
+                </button>
+
+                <p id="formMessage" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>Secure Internship Platform</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
